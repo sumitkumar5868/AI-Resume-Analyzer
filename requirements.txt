@@ -1,0 +1,45 @@
+# ============================================================================
+# requirements.txt — AI Resume Analyzer RAG Pipeline
+# ============================================================================
+# Install all dependencies:
+#   pip install -r requirements.txt
+#
+# For CPU-only environments (Streamlit Cloud, Render free tier):
+#   pip install -r requirements.txt
+#
+# For GPU environments:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+# ============================================================================
+
+# ── Core ML / NLP ────────────────────────────────────────────────────────────
+torch>=2.1.0                         # PyTorch (CPU build by default on pip)
+sentence-transformers>=2.6.0         # SBERT embedding models
+transformers>=4.39.0                 # HuggingFace Transformers
+tokenizers>=0.15.0                   # Fast tokenizers (dependency of transformers)
+
+# ── Vector Databases ──────────────────────────────────────────────────────────
+faiss-cpu>=1.7.4                     # FAISS (CPU). For GPU: faiss-gpu
+chromadb>=0.4.22                     # ChromaDB (persistent vector store)
+
+# ── PDF Parsing ───────────────────────────────────────────────────────────────
+pymupdf>=1.23.0                      # PyMuPDF — fast, accurate PDF extraction
+pdfplumber>=0.10.3                   # Fallback PDF parser
+
+# ── LLM Providers ─────────────────────────────────────────────────────────────
+openai>=1.30.0                       # OpenAI GPT-4o / GPT-3.5
+google-generativeai>=0.5.4           # Google Gemini API
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+streamlit>=1.35.0                    # Dashboard UI
+
+# ── Data & Utilities ──────────────────────────────────────────────────────────
+numpy>=1.26.0                        # Numerical arrays
+pandas>=2.2.0                        # Data manipulation (for future tabular output)
+scikit-learn>=1.4.0                  # Metrics, preprocessing utilities
+tqdm>=4.66.0                         # Progress bars
+
+# ── Dev / Testing (optional) ─────────────────────────────────────────────────
+# pytest>=8.0.0
+# black>=24.0.0
+# mypy>=1.8.0
